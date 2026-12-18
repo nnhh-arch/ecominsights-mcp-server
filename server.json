@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nnhh-arch/ecominsights",
+  "title": "Ecominsights",
+  "description": "Amazon market data for AI assistants: product sales, revenue, brands, sellers, keywords, categories.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ecominsights.io/ecominsights-mcp-server/",
+  "repository": {
+    "url": "https://github.com/nnhh-arch/ecominsights-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ecominsights.io/functions/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional if your client supports OAuth sign-in. Otherwise: Bearer ei_live_YOUR_KEY (free key at https://app.ecominsights.io/developers)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
