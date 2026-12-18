@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.nnhh-arch/ecominsights",
+  "name": "io.ecominsights/mcp",
   "title": "Ecominsights",
   "description": "Amazon market data for AI assistants: product sales, revenue, brands, sellers, keywords, categories.",
   "version": "1.0.0",
