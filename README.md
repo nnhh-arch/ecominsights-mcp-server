@@ -78,6 +78,20 @@ claude mcp add --transport http ecominsights https://api.ecominsights.io/functio
 }
 ```
 
+### Cline (`cline_mcp_settings.json`)
+
+```json
+{
+  "mcpServers": {
+    "ecominsights": {
+      "type": "streamableHttp",
+      "url": "https://api.ecominsights.io/functions/v1/mcp",
+      "headers": { "Authorization": "Bearer ei_live_YOUR_KEY" }
+    }
+  }
+}
+```
+
 ### Other clients (through `mcp-remote`)
 
 ```json
