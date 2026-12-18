@@ -1,0 +1,10 @@
+{
+  "name": "ecominsights-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amazon market data for AI assistants: monthly sales, revenue and trends for products, brands, sellers, keywords and categories. Remote MCP server, read-only.",
+  "homepage": "https://ecominsights.io/ecominsights-mcp-server/",
+  "repository": { "type": "git", "url": "https://github.com/nnhh-arch/ecominsights-mcp-server" },
+  "license": "MIT",
+  "author": "Ecominsights"
+}
