@@ -8,7 +8,7 @@ Ask Claude, ChatGPT, Cursor or VS Code things like "what are the top-selling pro
 Supplies this month?" or "compare these three ASINs over the last six months" and get answers from
 real data instead of guesses.
 
-- **Server URL:** `https://api.ecominsights.io/functions/v1/mcp`
+- MCP Server URL: https://api.ecominsights.io/functions/v1/mcp
 - **Transport:** Streamable HTTP (remote, nothing to install)
 - **Auth:** OAuth sign-in (claude.ai, ChatGPT) or an API key header (Claude Code, Cursor, VS Code)
 - **Get a key:** free at <https://app.ecominsights.io/developers>
@@ -21,17 +21,17 @@ hosted by Ecominsights; there is no code to run locally.
 
 All tools are read-only. Figures are monthly estimates in USD; months are `YYYY-MM`.
 
-| Tool | What it returns |
-|---|---|
-| `search_products` | Products by title words, category, brand, minimum revenue or maximum price; sort by revenue, units or price |
-| `get_product` | One ASIN's latest month (price, units, revenue, reviews, rating, BSR), with optional monthly history |
-| `compare_products` | 2 to 10 ASINs side by side, with optional history |
-| `get_brand` | Brand totals for the latest month and its top 10 products |
-| `get_seller` | Seller totals and top 10 products |
-| `get_keyword` | Exact-match keyword: search volume, price, units, revenue and related keywords |
-| `list_categories` | Top-level categories with revenue and product counts |
-| `get_category_top_products` | Top products in a category for the latest month, by revenue or units |
-| `get_usage` | Your requests this month and your plan limits |
+| Tool | What it returns | Parameters |
+|---|---|---|
+| `search_products` | Products by title words, category, brand, minimum revenue or maximum price; sort by revenue, units or price | `q`, `category`, `brand`, `min_revenue`, `max_price`, `sort`, `limit`, `cursor`, `include_stale` (all optional) |
+| `get_product` | One ASIN's latest month (price, units, revenue, reviews, rating, BSR), with optional monthly history | `asin` (required), `include_history`, `months` |
+| `compare_products` | 2 to 10 ASINs side by side, with optional history | `asins` (required, array), `include_history`, `months` |
+| `get_brand` | Brand totals for the latest month and its top 10 products | `brand` (exact name), `include_history`, `months` |
+| `get_seller` | Seller totals and top 10 products | `seller` (exact name), `include_history`, `months` |
+| `get_keyword` | Exact-match keyword: search volume, price, units, revenue and related keywords | `keyword` (required) |
+| `list_categories` | Top-level categories with revenue and product counts | none |
+| `get_category_top_products` | Top products in a category for the latest month, by revenue or units | `category` (required), `metric`, `limit`, `month`, `include_stale` |
+| `get_usage` | Your requests this month and your plan limits | none |
 
 ## Connect
 
