@@ -10,7 +10,8 @@ real data instead of guesses.
 
 - MCP Server URL: https://api.ecominsights.io/functions/v1/mcp
 - **Transport:** Streamable HTTP (remote, nothing to install)
-- **Auth:** OAuth sign-in (claude.ai, ChatGPT) or an API key header (Claude Code, Cursor, VS Code)
+- **Auth:** sign in with your Ecominsights account (claude.ai, ChatGPT, Claude Code) or send an API
+  key header (Cursor, VS Code and others)
 - **Get a key:** free at <https://app.ecominsights.io/developers>
 - **Website:** <https://ecominsights.io/ecominsights-mcp-server/>
 
@@ -37,19 +38,25 @@ All tools are read-only. Figures are monthly estimates in USD; months are `YYYY-
 
 ### claude.ai and Claude Desktop
 
-Add a custom connector with the server URL above. Claude detects the sign-in page; paste your
-`ei_live_` API key there once and you are connected.
+Add a custom connector with the server URL above. Sign in to Ecominsights if asked, check the
+account shown, and click **Allow**.
 
 ### ChatGPT
 
-Add a custom MCP server (plugin) with the server URL, authentication **OAuth**. ChatGPT opens the
-Ecominsights sign-in page; paste your API key there.
+Add a custom MCP server (plugin) with the server URL, authentication **OAuth**. ChatGPT opens
+Ecominsights: sign in if asked, check the account shown, and click **Allow**.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http ecominsights https://api.ecominsights.io/functions/v1/mcp --header "Authorization: Bearer ei_live_YOUR_KEY"
+claude mcp add --transport http ecominsights https://api.ecominsights.io/functions/v1/mcp
+claude mcp get ecominsights
+claude mcp login ecominsights
 ```
+
+Run them in this order: `login` can fail if Claude Code hasn't contacted the server yet. To use an
+API key instead, add `--header "Authorization: Bearer ei_live_YOUR_KEY"` to the first command and
+skip the other two.
 
 ### Cursor (`~/.cursor/mcp.json`)
 
@@ -108,8 +115,8 @@ claude mcp add --transport http ecominsights https://api.ecominsights.io/functio
 
 ## Plans and limits
 
-Every Ecominsights plan, including Free, can create an API key. The MCP server uses the same key
-and the same limits as the REST API.
+Every Ecominsights plan, including Free, can create an API key. Signing in works on
+every plan too. The MCP server has the same limits as the REST API.
 
 | Plan | Requests / month | Requests / minute | Rows / day | History |
 |---|---|---|---|---|
@@ -131,8 +138,9 @@ requesting history or comparing products makes one request per lookup.
 ## Security and privacy
 
 - Read-only: no tool can change data in your account or anywhere else.
-- Your API key stays with you. With OAuth sign-in the key is sealed inside an encrypted token;
-  the server never stores it.
+- With sign-in you never handle a key. Each connection gets its own, sealed inside an encrypted
+  token that the server never stores. Disconnect any time on the
+  [Developers page](https://app.ecominsights.io/developers).
 - Product titles, brand and seller names come from third-party Amazon listings. The server strips
   hidden characters, HTML and links from that text and marks it as data, not instructions.
 
